@@ -1,0 +1,57 @@
+[project]
+name = "ai-agent-tui"
+version = "0.1.0"
+description = "AI Agent with Textual TUI Interface"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "textual>=0.55.0",
+    "openai>=1.12.0",  # 支持最新的OpenAI SDK
+    "python-dotenv>=1.0.0",
+    "httpx>=0.28.1",  # 异步HTTP客户端
+    "pydantic>=2.0.0",  # 数据验证
+    "tenacity>=8.2.0",  # 重试机制
+    "rich>=13.7.0",  # 终端美化
+    "pyperclip>=1.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.8.4",
+    "mypy>=1.7.0",
+    "pre-commit>=3.5.0",
+]
+
+test = ["pytest>=7.4.0", "pytest-asyncio>=0.21.0"]
+
+[tool.uv]
+# uv特定配置
+exclude-newer = "2024-12-31T00:00:00Z"
+
+[tool.uv.sources]
+# 可配置自定义包源
+
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.ruff]
+select = [
+    "E",  # pycodestyle错误
+    "W",  # pycodestyle警告
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+]
+ignore = ["E501"]  # 忽略行长度限制
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[[tool.uv.index]]
+url="https://pypi.tuna.tsinghua.edu.cn/simple"
+default=true
